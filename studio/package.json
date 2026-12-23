@@ -6,7 +6,11 @@
     "start": "remotion studio src/index.tsx",
     "check": "tsc --noEmit",
     "render": "remotion render src/index.tsx LiveToken out/live-token.mp4 --concurrency=2",
-    "poster": "remotion still src/index.tsx LiveToken out/poster.png --frame=210"
+    "poster": "remotion still src/index.tsx LiveToken out/poster.png --frame=210",
+    "prestart": "node scripts/score.mjs",
+    "cinema": "node scripts/render.mjs Dawn Parallel",
+    "dawn": "node scripts/render.mjs Dawn",
+    "parallel": "node scripts/render.mjs Parallel"
   },
   "dependencies": {
     "@fontsource/noto-sans-myanmar": "5.3.1",
