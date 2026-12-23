@@ -11,7 +11,8 @@
     "cinema": "node scripts/render.mjs Dawn Parallel",
     "dawn": "node scripts/render.mjs Dawn",
     "parallel": "node scripts/render.mjs Parallel",
-    "karaoke": "node scripts/render.mjs Waiting Scan"
+    "karaoke": "node scripts/render.mjs Waiting Scan",
+    "series": "node scripts/render.mjs series"
   },
   "dependencies": {
     "@fontsource/noto-sans-myanmar": "5.3.1",

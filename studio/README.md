@@ -64,3 +64,27 @@ Run `npm run karaoke` for concurrent exports, or `node scripts/render.mjs Waitin
 - Scan (content/ep05.json) illustrates a camera, link and token workflow. The example QR opens the public Dr. Token homepage, not a personal appointment. Use the clinic-issued QR for a real queue.
 - Each episode uses eight short phrases, two per scene. Keep each under 900 pixels at 66px in Studio. Karaoke.tsx reveals colour across intact shaped text and eases each line up and back to normal size. Timing follows two-second musical cues, not speech recognition.
 - Both shorts are 16 seconds at 30 fps with an instrumental track and synthetic queue data.
+
+## Illustrated shorts · EP06 to EP10
+
+From `studio/`, run `npm run check` and `npm run series`. Each MP4 goes to `out/` under its Studio ID. The queue runs two episodes concurrently, with one rendering worker each. Set `RENDER_JOBS=1` for a sequential export. To choose episodes, pass the IDs to the render script.
+
+```sh
+node scripts/render.mjs EP06-PhoneHours EP07-ClinicPlan
+node scripts/render.mjs EP09-TeaTime
+```
+
+| Studio ID | Input | Story |
+| --- | --- | --- |
+| EP06-PhoneHours | content/ep06.json | A clock illustrates the time spent on token calls in a hypothetical clinic. |
+| EP07-ClinicPlan | content/ep07.json | Calendar pages compare a monthly subscription, its daily average and the annual plan. |
+| EP08-Reception | content/ep08.json | A receptionist gets a call while recording arrivals. A demo phone shows how to check the queue. |
+| EP09-TeaTime | content/ep09.json | A mother and daughter check the token and share tea. |
+| EP10-BeforeYouGo | content/ep10.json | A night street, clinic booklet and demo phone show what to check before leaving. |
+
+Each short lasts 16 seconds at 1080×1920 and 30 fps. Four illustrated scenes each carry two Burmese lines. A colour sweep and eased pop follow two-second intervals on an instrumental soundtrack. The five original music files are in `public/music/`. There is no voice track. Open `npm start` to review a composition, especially the line lengths after editing.
+
+- Keep eight lines in each JSON. The first two episodes substitute the numeric fields in braces. Change the input values once so the graphics and captions stay in sync.
+- EP06 uses 60 calls × 2 minutes × 26 open days ÷ 60 = 52 hours on calls. This measures the example workload. Actual time saved will vary.
+- EP07 uses 30,000 MMK a month and 300,000 MMK a year. The 1,000 MMK daily figure averages a 30-day month. Twelve monthly charges total 360,000 MMK. Check the [Dr. Token FAQ](https://www.drtoken.live/articles/faq) again before reusing these rates, last checked on 23 December 2026.
+- All token numbers, people and screens are illustrative. The QR in EP10 opens the [public homepage](https://www.drtoken.live/). A real queue uses a clinic-issued QR.
