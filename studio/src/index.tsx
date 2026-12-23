@@ -1,3 +1,4 @@
+import {Shorts} from "./Shorts";
 import {Cinema} from "./Cinema";
 import {useEffect, useState, type ReactNode} from 'react';
 import {AbsoluteFill, Composition, Sequence, interpolate, registerRoot, spring,
@@ -83,6 +84,6 @@ function LiveToken(props:Episode) {
   </AbsoluteFill>;
 }
 
-const Root = ()=><><Cinema/><Composition id="LiveToken" component={LiveToken} defaultProps={sample}
+const Root = ()=><><Cinema/><Shorts/><Composition id="LiveToken" component={LiveToken} defaultProps={sample}
   width={1080} height={1920} fps={30} durationInFrames={450}/></>;
 registerRoot(Root);

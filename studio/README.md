@@ -55,3 +55,12 @@ After npm ci, run **npm run cinema** to render both concurrently into out/Dawn.m
 - Parallel shows a simulated clinic display and phone on a shared clock. Supply three short integer tokens. No clinic backend is connected.
 - For voice-over set narration to a public-relative path such as private/voice.wav in either episode. Cue the recording to the four scenes. Music is lowered under narration.
 - Use only synthetic or cleared media. The public directory is served by Studio and copied into local bundles even when ignored by Git. Keep preview servers and bundles private.
+
+## Karaoke shorts · EP04 and EP05
+
+Run `npm run karaoke` for concurrent exports, or `node scripts/render.mjs Waiting` and `node scripts/render.mjs Scan` individually. These commands generate the music first. Preview with `npm start`.
+
+- Waiting (content/ep04.json) uses an animated clock to introduce live token checks.
+- Scan (content/ep05.json) illustrates a camera, link and token workflow. The example QR opens the public Dr. Token homepage, not a personal appointment. Use the clinic-issued QR for a real queue.
+- Each episode uses eight short phrases, two per scene. Keep each under 900 pixels at 66px in Studio. Karaoke.tsx reveals colour across intact shaped text and eases each line up and back to normal size. Timing follows two-second musical cues, not speech recognition.
+- Both shorts are 16 seconds at 30 fps with an instrumental track and synthetic queue data.

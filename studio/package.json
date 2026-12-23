@@ -10,13 +10,15 @@
     "prestart": "node scripts/score.mjs",
     "cinema": "node scripts/render.mjs Dawn Parallel",
     "dawn": "node scripts/render.mjs Dawn",
-    "parallel": "node scripts/render.mjs Parallel"
+    "parallel": "node scripts/render.mjs Parallel",
+    "karaoke": "node scripts/render.mjs Waiting Scan"
   },
   "dependencies": {
     "@fontsource/noto-sans-myanmar": "5.3.1",
     "@remotion/cli": "4.0.551",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "qrcode-generator": "2.0.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.551",

@@ -2,6 +2,8 @@
 import {writeFileSync, mkdirSync} from 'node:fs';
 mkdirSync('public/private', {recursive:true});
 for (const [id, notes] of Object.entries({
+  Waiting:[52,59,64,66,55,62,67,71,48,55,64,67,50,57,62,69],
+  Scan:[53,60,65,69,57,64,69,72,55,62,67,71,53,60,69,72],
   Dawn:[50,57,62,64,66,69,64,62,59,62,66,69,57,64,62,74],
   Parallel:[48,55,63,67,51,58,65,70,44,51,60,63,48,55,62,67]
 })) {
