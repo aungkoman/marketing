@@ -1,0 +1,41 @@
+# Dr. Token video studio
+
+LiveToken is a silent 15-second Burmese vertical promo with synthetic queue numbers and an illustrative phone UI. The wordmark and colours are placeholders. No API or patient data is used.
+
+## Run locally
+
+Use Node.js 24 and npm. From the repository root on the remotion-video-studio branch run
+
+```sh
+cd studio
+npm ci
+npm run check
+npm start
+```
+
+Choose LiveToken in Studio. From a second terminal in the studio directory run
+
+```sh
+npm run poster
+npm run render
+```
+
+The first render may download Chrome Headless Shell. To use an installed compatible browser, append `-- --browser-executable=/path/to/chrome` to either npm render command. Outputs are out/poster.png and out/live-token.mp4 (H.264, 1080×1920 at 30 fps). Check [Remotion licensing](https://www.remotion.dev/pricing) before commercial use.
+
+## Produce a new episode
+
+Copy content/ep01.json to content/ep02.json. Supply short lines for the hook (0–4 s), a nonempty list of one- or two-digit demo tokens and a benefit (4–10 s), then action, note and website (10–15 s). Use explicit phrase breaks in the arrays. Check Burmese marks and line fit in preview.
+
+```sh
+npx remotion render src/index.tsx LiveToken out/ep02.mp4 --props=content/ep02.json --concurrency=2
+```
+
+This repository is public. Keep patient records, personal footage and private credentials out of commits.
+
+## Roadmap
+
+- Foundations and typography [#1](https://github.com/aungkoman/marketing/issues/1) through [#5](https://github.com/aungkoman/marketing/issues/5)
+- UI and footage templates [#6](https://github.com/aungkoman/marketing/issues/6) through [#11](https://github.com/aungkoman/marketing/issues/11)
+- Episode data, captions and automation [#12](https://github.com/aungkoman/marketing/issues/12) through [#16](https://github.com/aungkoman/marketing/issues/16)
+
+Rendering runs locally. No GitHub Actions or automatic publishing is configured.
