@@ -12,7 +12,8 @@
     "dawn": "node scripts/render.mjs Dawn",
     "parallel": "node scripts/render.mjs Parallel",
     "karaoke": "node scripts/render.mjs Waiting Scan",
-    "series": "node scripts/render.mjs series"
+    "series": "node scripts/render.mjs series",
+    "quiz": "remotion render src/index.tsx EP11-TokenQuiz out/EP11-TokenQuiz.mp4 --concurrency=2"
   },
   "dependencies": {
     "@fontsource/noto-sans-myanmar": "5.3.1",

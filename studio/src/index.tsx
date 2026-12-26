@@ -1,3 +1,4 @@
+import {TokenQuiz} from "./series/TokenQuiz";
 import {Series} from "./series/Series";
 import {Shorts} from "./Shorts";
 import {Cinema} from "./Cinema";
@@ -85,6 +86,6 @@ function LiveToken(props:Episode) {
   </AbsoluteFill>;
 }
 
-const Root = ()=><><Cinema/><Shorts/><Series/><Composition id="LiveToken" component={LiveToken} defaultProps={sample}
+const Root = ()=><><Cinema/><Shorts/><Series/><TokenQuiz/><Composition id="LiveToken" component={LiveToken} defaultProps={sample}
   width={1080} height={1920} fps={30} durationInFrames={450}/></>;
 registerRoot(Root);

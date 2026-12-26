@@ -1,10 +1,10 @@
 import {Easing, interpolate} from 'remotion';
 
 const clamp = {extrapolateLeft:'clamp',extrapolateRight:'clamp'} as const;
-export function Karaoke({frame, lines, color, size=66, top=1240}:{frame:number;lines:string[];color:string;size?:number;top?:number}) {
+export function Karaoke({frame, lines, color, size=66, top=1240, phraseFrames=60}:{frame:number;lines:string[];color:string;size?:number;top?:number;phraseFrames?:number}) {
   return <div style={{position:'absolute',width:'100%',top,fontSize:size,lineHeight:1.95}}>
     {lines.map((line,i)=>{
-      const age=frame-60*i;
+      const age=(frame-phraseFrames*i)*60/phraseFrames;
       const pop=interpolate(age,[0,10,18],[0.94,1.045,1],{...clamp,easing:Easing.out(Easing.cubic)});
       const width=interpolate(age,[0,49],[0,100],clamp);
       const lift=interpolate(age,[0,12],[11,0],{...clamp,easing:Easing.out(Easing.cubic)});
